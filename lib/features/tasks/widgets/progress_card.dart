@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 
 class ProgressCard extends StatelessWidget {
   const ProgressCard({super.key});
@@ -56,15 +56,9 @@ class ProgressCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Weekly Tasks',
-                  style: AppTextStyles.weeklyLabel,
-                ),
+                const Text('Weekly Tasks', style: AppTextStyles.weeklyLabel),
                 const SizedBox(height: 6),
-                const Text(
-                  'Great Progress!',
-                  style: AppTextStyles.progressTitle,
-                ),
+                const Text('Great Progress!', style: AppTextStyles.progressTitle),
                 const SizedBox(height: 18),
                 Row(
                   children: [

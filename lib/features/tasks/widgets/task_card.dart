@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
-import '../../domain/models/task.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
+import '../domain/models/task.dart';
 
 class TaskCard extends StatelessWidget {
   final Task task;
@@ -55,16 +55,10 @@ class TaskCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  task.title,
-                  style: AppTextStyles.taskTitle,
-                ),
-                if (task.subtitle != null) ...[
+                Text(task.title, style: AppTextStyles.taskTitle),
+                if (task.subtitle != null && task.subtitle!.trim().isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(
-                    task.subtitle!,
-                    style: AppTextStyles.taskSubtitle,
-                  ),
+                  Text(task.subtitle!, style: AppTextStyles.taskSubtitle),
                 ],
               ],
             ),

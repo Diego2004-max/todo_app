@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   static const Color background = Color(0xFFE8FFF3);
   static const Color surface = Colors.white;
+
   static const Color primaryGreen = Color(0xFF006A35);
   static const Color accentGreen = Color(0xFF2ECC71);
 
@@ -23,5 +24,6 @@ class AppColors {
   static const Color greenDark = Color(0xFF059669);
 
   static const Color chipSelectedBg = Color(0xFFB7F5D1);
+
   static const Color shadow = Color(0x0A000000);
 }

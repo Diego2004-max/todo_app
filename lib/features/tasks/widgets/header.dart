@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 
 class DashboardHeader extends StatelessWidget {
   const DashboardHeader({super.key});
@@ -38,12 +38,10 @@ class DashboardHeader extends StatelessWidget {
               color: AppColors.accentGreen,
               width: 2,
             ),
-            image: const DecorationImage(
-              image: NetworkImage(
-                'https://i.pravatar.cc/150?img=12',
-              ),
-              fit: BoxFit.cover,
-            ),
+          ),
+          child: const CircleAvatar(
+            backgroundColor: AppColors.mintSoft,
+            child: Icon(Icons.person, color: AppColors.primaryGreen),
           ),
         ),
       ],

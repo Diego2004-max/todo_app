@@ -1,19 +1,34 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../data/dummy_data.dart';
-import '../widgets/header.dart';
-import '../widgets/progress_card.dart';
-import '../widgets/task_card.dart';
+import '../../data/task_repository.dart';
+import '../../data/supabase_task_service.dart';
+import '../../domain/models/task.dart';
+import '../../widgets/header.dart';
+import '../../widgets/progress_card.dart';
+import '../../widgets/task_card.dart';
 import 'add_task_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final tasks = DummyData.tasks;
+  State<HomeScreen> createState() => _HomeScreenState();
+}
 
+class _HomeScreenState extends State<HomeScreen> {
+  late final TaskRepository repository;
+  late Future<List<Task>> futureTasks;
+
+  @override
+  void initState() {
+    super.initState();
+    repository = TaskRepository(SupabaseTaskService());
+    futureTasks = repository.getTasks();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -27,10 +42,7 @@ class HomeScreen extends StatelessWidget {
               const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Today Tasks',
-                    style: AppTextStyles.sectionTitle,
-                  ),
+                  Text('Today Tasks', style: AppTextStyles.sectionTitle),
                   Text(
                     '7 of 10',
                     style: TextStyle(
@@ -55,22 +67,48 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Expanded(
-                child: ListView.builder(
-                  itemCount: tasks.length,
-                  itemBuilder: (context, index) {
-                    return TaskCard(task: tasks[index]);
+                child: FutureBuilder<List<Task>>(
+                  future: futureTasks,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
+
+                    final tasks = snapshot.data ?? [];
+
+                    if (tasks.isEmpty) {
+                      return const Center(
+                        child: Text(
+                          'No hay tareas todavía',
+                          style: AppTextStyles.bodyMuted,
+                        ),
+                      );
+                    }
+
+                    return ListView.builder(
+                      itemCount: tasks.length,
+                      itemBuilder: (context, index) {
+                        return TaskCard(task: tasks[index]);
+                      },
+                    );
                   },
                 ),
               ),
               const SizedBox(height: 8),
               _BottomNavigation(
-                onAddTap: () {
-                  Navigator.push(
+                onAddTap: () async {
+                  await Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (_) => const AddTaskScreen(),
                     ),
                   );
+
+                  setState(() {
+                    futureTasks = repository.getTasks();
+                  });
                 },
               ),
             ],
@@ -93,7 +131,7 @@ class _BottomNavigation extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.72),
+        color: Colors.white70,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Row(

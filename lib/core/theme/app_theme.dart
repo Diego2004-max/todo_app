@@ -6,10 +6,9 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       scaffoldBackgroundColor: AppColors.background,
-      fontFamily: 'Plus Jakarta Sans',
+      fontFamily: 'Arial',
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primaryGreen,
-        background: AppColors.background,
       ),
     );
   }

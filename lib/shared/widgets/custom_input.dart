@@ -7,6 +7,7 @@ class CustomInput extends StatelessWidget {
   final String hintText;
   final String? trailingLabel;
   final int maxLines;
+  final TextEditingController? controller;
 
   const CustomInput({
     super.key,
@@ -14,6 +15,7 @@ class CustomInput extends StatelessWidget {
     required this.hintText,
     this.trailingLabel,
     this.maxLines = 1,
+    this.controller,
   });
 
   @override
@@ -26,15 +28,13 @@ class CustomInput extends StatelessWidget {
             Text(label, style: AppTextStyles.inputLabel),
             if (trailingLabel != null) ...[
               const SizedBox(width: 8),
-              Text(
-                trailingLabel!,
-                style: AppTextStyles.smallMuted,
-              ),
+              Text(trailingLabel!, style: AppTextStyles.smallMuted),
             ],
           ],
         ),
         const SizedBox(height: 10),
         TextField(
+          controller: controller,
           maxLines: maxLines,
           decoration: InputDecoration(
             hintText: hintText,
@@ -47,15 +47,11 @@ class CustomInput extends StatelessWidget {
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(18),
-              borderSide: const BorderSide(
-                color: AppColors.border,
-              ),
+              borderSide: const BorderSide(color: AppColors.border),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(18),
-              borderSide: const BorderSide(
-                color: AppColors.primaryGreen,
-              ),
+              borderSide: const BorderSide(color: AppColors.primaryGreen),
             ),
           ),
         ),
